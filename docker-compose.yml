@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: neurodiverso_db
+    restart: always
+    environment:
+      POSTGRES_DB: neurodiverso_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5433:5432"
+    volumes:
+      - neurodiverso_data:/var/lib/postgresql/data
+
+volumes:
+  neurodiverso_data:
