@@ -6,6 +6,7 @@ const db = require('./config/database');
 const authRoutes = require('./routes/authRoutes');
 const pacientesRoutes = require('./routes/pacientesRoutes');
 const citasRoutes = require('./routes/citasRoutes');
+const historialRoutes = require('./routes/historialRoutes');
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.get('/', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/pacientes', pacientesRoutes);
 app.use('/api/citas', citasRoutes);
+app.use('/api/historial', historialRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Ruta no encontrada' });
